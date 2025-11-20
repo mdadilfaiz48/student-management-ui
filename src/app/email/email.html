@@ -1,0 +1,31 @@
+<div class="container">
+  <div class="email-container">
+    <form [formGroup]="emailValidation" (ngSubmit)="onSubmit()">
+      <input type="email" placeholder="Enter email" formControlName="email" />
+      <div
+        class="error-massage"
+        *ngIf="email?.touched && email?.invalid"
+        style="color: rgb(236, 212, 30)"
+      >
+        <span *ngIf="email?.errors?.['required']">Email is required</span>
+        <span *ngIf="email?.errors?.['email']">Invalid email format</span>
+      </div>
+      <br /><br />
+      <button [disabled]="emailValidation.invalid">Verify</button>
+    </form>
+  </div>
+
+  <div class="otp-container" *ngIf="showOtp">
+    <form>
+      <input id="otp0" type="text" maxlength="1" (keyup)="move($event, 0)" />
+      <input id="otp1" type="text" maxlength="1" (keyup)="move($event, 1)" />
+      <input id="otp2" type="text" maxlength="1" (keyup)="move($event, 2)" />
+      <input id="otp3" type="text" maxlength="1" (keyup)="move($event, 3)" />
+      <input id="otp4" type="text" maxlength="1" (keyup)="move($event, 4)" />
+      <input id="otp5" type="text" maxlength="1" (keyup)="move($event, 5)" />
+
+      <br /><br />
+      <button type="button" class="clear-button" (click)="clearOtp()">Clear</button>
+    </form>
+  </div>
+</div>
