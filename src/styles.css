@@ -7,3 +7,9 @@ body {
   background: linear-gradient(135deg, #6e8efb, #a777e3);
   font-family: Arial, sans-serif;
 }
+.toast-middle-top {
+  top: 20% !important; /* Page ke middle ke thoda upar */
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  position: fixed !important;
+}
